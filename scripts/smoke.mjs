@@ -57,7 +57,10 @@ async function openPage(page, url, { allowDocument404 = false } = {}) {
   const requests = [];
   page.on("console", (msg) => {
     const type = msg.type();
-    if (type === "error" || type === "warning") problems.push(`console ${type}: ${msg.text()}`);
+    const text = msg.text();
+    if (type !== "error" && type !== "warning") return;
+    if (/GroupMarkerNotSet|software WebGL|enable-unsafe-swiftshader|GL_CONTEXT_LOST|Context Lost|GL Driver Message|GPU stall/i.test(text)) return;
+    problems.push(`console ${type}: ${text}`);
   });
   page.on("pageerror", (error) => problems.push(`pageerror: ${error.message}`));
   page.on("requestfailed", (request) => {
@@ -141,10 +144,68 @@ async function run() {
     }
     if (lost.problems.length) failures.push(`404\n  ${lost.problems.join("\n  ")}`);
     await missing.close();
+
+    const gateContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const gatePage = await gateContext.newPage();
+    const hasHero = async () => (await gatePage.locator("[data-effect='hero']").count()) > 0;
+    await gatePage.goto(origin + "/", { waitUntil: "domcontentloaded" });
+    if (await hasHero()) {
+      await gatePage.close();
+      await gateContext.close();
+      const gates = [
+        ["save-data", () => { Object.defineProperty(navigator, "connection", { configurable: true, get: () => ({ saveData: true }) }); }],
+        ["low-power", () => {
+          try {
+            Object.defineProperty(navigator, "deviceMemory", { configurable: true, get: () => 2 });
+            Object.defineProperty(navigator, "hardwareConcurrency", { configurable: true, get: () => 2 });
+          } catch (error) {
+            /* leave the defaults if the browser locks these */
+          }
+        }],
+        ["no-webgl", () => {
+          const original = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+            if (String(type).includes("webgl")) return null;
+            return original.call(this, type, ...args);
+          };
+        }],
+      ];
+      for (const [name, script] of gates) {
+        const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        await context.addInitScript(script);
+        const page = await context.newPage();
+        const urls = [];
+        page.on("request", (request) => urls.push(request.url()));
+        await page.goto(origin + "/", { waitUntil: "networkidle" });
+        await page.waitForTimeout(600);
+        if (urls.some((url) => url.includes("effects-vendor") || url.includes("/effects-"))) {
+          failures.push(`${name} downloaded effects`);
+        }
+        await context.close();
+      }
+      const lossContext = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const lossPage = await lossContext.newPage();
+      await lossPage.goto(`${origin}/?fxdebug=1`, { waitUntil: "networkidle" });
+      await lossPage.waitForSelector(".fx-canvas", { timeout: 8000 });
+      await lossPage.evaluate(() => {
+        const canvas = document.querySelector(".fx-canvas");
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        const ext = gl && gl.getExtension("WEBGL_lose_context");
+        if (ext) ext.loseContext();
+        else canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true }));
+      });
+      await lossPage.waitForFunction(() => document.querySelector("[data-effect='hero']")?.getAttribute("data-fallback") === "static");
+      const calls = await lossPage.evaluate(() => window.__lyanFx?.calls ?? 0);
+      if (calls > 6) failures.push(`hero draw calls ${calls}`);
+      await lossContext.close();
+    } else {
+      await gateContext.close();
+    }
   } finally {
     await browser.close();
     preview.kill("SIGTERM");
   }
+
   if (failures.length) {
     console.error(failures.join("\n\n"));
     process.exit(1);

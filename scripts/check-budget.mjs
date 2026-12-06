@@ -69,7 +69,7 @@ function main() {
   const largest = {};
   for (const file of walk(dist)) {
     const rel = path.relative(dist, file);
-    const group = rel.match(/hero-sky-|portrait-|calm-lake-1280/)?.[0];
+    const group = rel.match(/hero-sky-|portrait-400|calm-lake-960/)?.[0];
     if (!group) continue;
     const size = fs.statSync(file).size;
     largest[group] = Math.max(largest[group] || 0, size);

@@ -46,7 +46,10 @@ function scan(text, file, { html }) {
   for (const [re, label] of rules) {
     if (re.test(text)) fail(label);
   }
-  const withoutNs = text.replaceAll("http://www.sitemaps.org/schemas/sitemap/0.9", "");
+  const withoutNs = text
+    .replaceAll("http://www.sitemaps.org/schemas/sitemap/0.9", "")
+    .replaceAll("http://www.w3.org/1999/xhtml", "")
+    .replaceAll("http://www.w3.org/2000/svg", "");
   if (/http:\/\//.test(withoutNs)) fail("http://");
   if (html && /from \d/.test(text)) fail("from <number>");
   const nameScan = text.replaceAll("LyanLab", "").replaceAll("@LyanLab", "");

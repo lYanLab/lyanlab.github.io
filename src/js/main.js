@@ -4,6 +4,13 @@ import { bindReveal } from "./reveal.js";
 bindNav();
 bindReveal();
 
+const heroHost = document.querySelector("[data-effect='hero']");
+if (heroHost && !staticReason()) {
+  whenIdle(() => {
+    import("./effects/hero-sky.js").then((mod) => mod.mountHero(heroHost));
+  });
+}
+
 export function hasWebGL2() {
   try {
     const canvas = document.createElement("canvas");

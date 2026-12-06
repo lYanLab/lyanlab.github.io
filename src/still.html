@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>still</title>
+<style>html,body{margin:0;background:#05060d} canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import { renderHeroStill } from "/js/effects/hero-sky.js";
+const params = new URLSearchParams(location.search);
+const width = Number(params.get("w") || 2560);
+const height = Number(params.get("h") || 1440);
+const canvas = document.querySelector("#c");
+canvas.width = width;
+canvas.height = height;
+canvas.style.width = width + "px";
+canvas.style.height = height + "px";
+const kind = params.get("kind") || "hero";
+const calls = renderHeroStill(canvas, width, height, {
+  aurora: kind !== "stars",
+  density: kind === "stars" ? 0.4 : 1,
+});
+document.body.dataset.ready = "1";
+document.body.dataset.calls = String(calls);
+</script>
+</body>
+</html>

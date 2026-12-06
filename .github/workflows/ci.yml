@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [site-v3]
   push:
-    branches: [site-v3]
+    branches: [site-v3, main]
 permissions:
   contents: read
 jobs:

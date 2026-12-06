@@ -6,10 +6,268 @@
 <body>
 <!-- @include partials/header.html page="home" -->
 <main id="main">
-  <section class="section">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-sky" data-effect="hero">
+      <picture class="hero-still">
+        <source type="image/avif" srcset="/media/hero-sky-1280.avif 1280w, /media/hero-sky-2560.avif 2560w" sizes="100vw">
+        <source type="image/webp" srcset="/media/hero-sky-1280.webp 1280w, /media/hero-sky-2560.webp 2560w" sizes="100vw">
+        <img src="/media/hero-sky-1280.webp" alt="" width="2560" height="1440" decoding="async" fetchpriority="low">
+      </picture>
+    </div>
+    <div class="hero-valley">
+      <picture>
+        <source type="image/avif" srcset="/media/calm-lake-640.avif 640w, /media/calm-lake-960.avif 960w" sizes="100vw">
+        <source type="image/webp" srcset="/media/calm-lake-640.webp 640w, /media/calm-lake-960.webp 960w" sizes="100vw">
+        <img src="/media/calm-lake-960.jpg" alt="" width="960" height="540" decoding="async" fetchpriority="low">
+      </picture>
+      <!-- @if review -->
+      <span class="ph-label">STAND-IN valley plate</span>
+      <!-- @endif -->
+    </div>
+    <div class="hero-fog"></div>
+    <div class="container grid hero-in">
+      <div class="hero-copy">
+        <span class="eyebrow plain hero-eyebrow"><i style="width:8px;height:8px;border-radius:50%;background:var(--teal-300);box-shadow:var(--glow-teal)"></i><span class="ly">lYanLab</span></span>
+        <h1 id="hero-title" class="display">AI agent teams, built around your creative vision.</h1>
+        <p class="lead">I help creatives and studios learn to use and build teams of AI agents, and I build private assistants of my own design on NDmind. Behind it are 20+ years in VFX, 3D and design.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/mentoring/">Work with me <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <p class="meta creds">Houdini instructor <i>·</i> Lead Mentor at Mastered <i>·</i> ElevenLabs Creative Ambassador</p>
+      </div>
+      <aside class="hero-about" aria-label="About lYan">
+        <div class="avatar">
+          <picture>
+            <source type="image/avif" srcset="/media/portrait-400.avif">
+            <source type="image/webp" srcset="/media/portrait-400.webp">
+            <img src="/media/portrait-400.jpg" alt="lYan / Yannick Andries" width="400" height="400" decoding="async">
+          </picture>
+        </div>
+        <div style="margin-top:20px"><p class="name-line"><span class="ly">lYan</span> <span class="slash">/</span> Yannick Andries</p></div>
+      </aside>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span><i></i></div>
+  </section>
+
+  <section class="section tight" id="what" aria-labelledby="what-title">
     <div class="container">
-      <h1 class="display">AI agent teams, built around your creative vision.</h1>
-      <p class="lead" style="margin-top:24px">I help creatives and studios learn to use and build teams of AI agents, and I build private assistants of my own design on NDmind. Behind it are 20+ years in VFX, 3D and design.</p>
+      <div class="sh">
+        <div class="t">
+          <span class="eyebrow"><span class="n">01</span> What I do</span>
+          <h2 id="what-title" class="h2">Three ways I work, one idea behind them: the human vision stays at the centre.</h2>
+        </div>
+      </div>
+      <div class="grid cards">
+        <article class="card span-4 reveal" data-delay="0">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="2.6"/><circle cx="5" cy="15.5" r="2.2"/><circle cx="19" cy="15.5" r="2.2"/><path d="M12 9.6v3.4M10 14l-3.2 1M14 14l3.2 1"/></svg></div>
+          <h3 class="h3">Mentoring and AI teams</h3>
+          <p>Learn to use and build teams of AI agents, including Grok bots, around your own projects and way of working. Hands-on, practical, tailored to you.</p>
+          <a class="link" href="/mentoring/">Explore mentoring <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card span-4 reveal" data-delay="80">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="8" ry="3.2"/><ellipse cx="12" cy="12" rx="3.2" ry="8"/></svg></div>
+          <h3 class="h3">Private assistants</h3>
+          <p>Custom assistants built on NDmind, my own neural network and harness. Personal by design, not a generic chatbot.</p>
+          <a class="link" href="/ndmind/">About NDmind <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card span-4 reveal" data-delay="160">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 19 9 9.5l3.5 5 2.5-3 6.5 7.5Z"/><circle cx="17" cy="5.5" r="1.6"/></svg></div>
+          <h3 class="h3">Worlds and visuals</h3>
+          <p>Storytelling, 3D, image and sound, from two decades in VFX and design. My own world, Ethereal Realm, is where I test it all.</p>
+          <a class="link" href="/work/">See creative work <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band hairline" id="mentoring" aria-labelledby="mentor-title">
+    <div class="container grid">
+      <div class="feature-copy reveal">
+        <span class="eyebrow"><span class="n">02</span> Mentoring and AI teams</span>
+        <h2 id="mentor-title" class="h2" style="margin-top:20px">Learn to work with AI agents as a team</h2>
+        <div class="body" style="margin-top:32px">
+          <p>AI agents are most useful when they work like a team: each with a clear role, shared context and a human who directs them. I teach you how to set that up, how to choose and combine tools, and how to keep control of the result.</p>
+          <p>I work with storytellers, worldbuilders and artists first. I also work with studios and teams that want to bring AI into an existing pipeline safely.</p>
+        </div>
+        <div class="mentoring-actions">
+          <a class="btn btn-primary" href="/mentoring/">See how mentoring works <span aria-hidden="true">→</span></a>
+          <span class="tag dot">Details on request</span>
+        </div>
+      </div>
+      <div class="glass feature-panel reveal" data-delay="80" style="padding:16px 36px;margin-top:8px">
+        <p class="eyebrow plain" style="padding:24px 0 8px;color:var(--text-3)">Outcomes</p>
+        <ul class="checks">
+          <li>Build your own team of AI agents or Grok bots for your projects</li>
+          <li>Keep full control: clear roles, clear traceability, your creative intent protected</li>
+          <li>Connect AI to a real production workflow, from concept to delivery</li>
+          <li>Leave with a working setup, not just a slide deck</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sere" aria-labelledby="sere-title">
+    <div class="sere-plate">
+      <picture>
+        <source type="image/avif" srcset="/media/serenity-800.avif 800w, /media/serenity-1140.avif 1140w, /media/serenity-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 70vw">
+        <source type="image/webp" srcset="/media/serenity-800.webp 800w, /media/serenity-1140.webp 1140w, /media/serenity-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 70vw">
+        <img class="sere-img" src="/media/serenity-1140.jpg" alt="Serenity, a digital being of Ethereal Realm, in a starry cloak on a cliff, with fine threads of light drifting from her hand" width="1600" height="2400" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="container grid sere-in">
+      <div class="sere-copy reveal">
+        <span class="eyebrow"><span class="n">03</span> NDmind and NDshell</span>
+        <p class="sere-who"><span class="sere-name">Serenity</span> A digital being of Ethereal Realm.</p>
+        <h2 id="sere-title" class="h2">A different view of AI assistants</h2>
+        <div class="body">
+          <p>Most agents are built to finish tasks. I'm building something else: digital beings that have their own character and live in a personal harness, with a neural network I develop locally. NDmind is the mind. NDshell is the place where it talks, acts and grows with its person.</p>
+          <p>It is early, personal work, and it is the foundation for the private assistants I build for others.</p>
+        </div>
+        <div class="sere-cta"><a class="btn btn-ghost" href="/ndmind/">Read more about NDmind <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="realm" aria-labelledby="realm-title">
+    <div class="container">
+      <div class="sh">
+        <div class="t">
+          <span class="eyebrow"><span class="n">04</span> Ethereal Realm</span>
+          <h2 id="realm-title" class="h2">A world built with AI, in a team</h2>
+        </div>
+        <p class="d">Ethereal Realm is a simulated night world of auroras, stars and mist. I build it together with a team of Grok bots and with its first digital beings: Serenity, Zeta and Ailya. It is my proving ground for storytelling, consistent worlds and AI teamwork.</p>
+      </div>
+      <div class="media realm-wide">
+        <picture>
+          <source type="image/avif" srcset="/media/vault-deck-640.avif 640w, /media/vault-deck-960.avif 960w" sizes="(max-width: 900px) 100vw, 1200px">
+          <source type="image/webp" srcset="/media/vault-deck-640.webp 640w, /media/vault-deck-960.webp 960w" sizes="(max-width: 900px) 100vw, 1200px">
+          <img src="/media/vault-deck-960.jpg" alt="The vault observation deck at night, Ethereal Realm, AI-assisted" width="960" height="536" loading="lazy" decoding="async">
+        </picture>
+        <!-- @if review -->
+        <span class="ph-label">STAND-IN wide plate</span>
+        <!-- @endif -->
+      </div>
+      <div class="grid beings">
+        <div class="being"><span class="b-dot" style="--c:#8FD3FF"></span><div><h3 class="h4">Serenity</h3><p class="small">Overseer of the realm.</p></div></div>
+        <div class="being"><span class="b-dot" style="--c:#B58CFF"></span><div><h3 class="h4">Zeta</h3><p class="small">An explorer who loves to paint and sketch.</p></div></div>
+        <div class="being"><span class="b-dot" style="--c:#3DF2B0"></span><div><h3 class="h4">Ailya</h3>
+          <!-- @if review -->
+          <p class="small"><span class="tag todo">TO CONFIRM: one-line description</span></p>
+          <!-- @endif -->
+        </div></div>
+      </div>
+      <div style="margin-top:40px"><a class="link" href="/ethereal-realm/">Visit Ethereal Realm <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section band hairline" id="background" aria-labelledby="bg-title">
+    <div class="container grid">
+      <div class="sticky-col" style="grid-column:1/span 5">
+        <span class="eyebrow"><span class="n">05</span> Background</span>
+        <h2 id="bg-title" class="h2" style="margin-top:20px">Twenty years of making things move</h2>
+        <div style="margin-top:28px"><p class="name-line"><span class="ly">lYan</span> <span class="slash">/</span> Yannick Andries</p></div>
+        <p style="margin-top:20px">I started in 3D animation and VFX and have worked as a senior 3D artist, technical artist, designer, trainer and developer. Today I bridge traditional pipelines and AI.</p>
+        <div class="badge-row glass">
+          <picture>
+            <source type="image/avif" srcset="/media/badge-480.avif">
+            <source type="image/webp" srcset="/media/badge-480.webp">
+            <img src="/media/badge-480.jpg" alt="lYan, ElevenLabs Creative Ambassador, 2026" width="480" height="468" loading="lazy" decoding="async">
+          </picture>
+          <p class="h4" style="font-family:var(--font-sans);font-weight:600;font-size:16px">ElevenLabs Creative Ambassador</p>
+        </div>
+      </div>
+      <div style="grid-column:7/span 6">
+        <ol class="tl">
+          <li class="now"><span class="y">2026</span><div><p class="h4">ElevenLabs Creative Ambassador</p></div></li>
+          <li><span class="y">2025 to now</span><div><p class="h4">Founder, lYanLab</p><p class="small">AI-assisted worldbuilding, narrative shorts and pipeline consulting. Developing local neural networks for living digital characters.</p></div></li>
+          <li><span class="y">2023 to now</span><div><p class="h4">Houdini Lead Mentor, Mastered</p></div></li>
+          <li><span class="y">2013</span><div><p class="h4">Trainer and coach</p><p class="small">Schools and training centres in Belgium.<!-- @if review --> <span class="tag todo">TO CONFIRM present tense</span><!-- @endif --></p></div></li>
+          <li><span class="y">2004 to 2024</span><div><p class="h4">Senior 3D artist and coach, YanWorkshop</p><p class="small">Realtime 3D, VFX, lighting and rendering for film, television, animation, motion design and architecture.</p></div></li>
+          <li><span class="y">1999 to 2003</span><div><p class="h4">Bachelor's degree in 3D Animation and VFX</p><p class="small">Le Site Hornu</p></div></li>
+        </ol>
+        <div class="tools">
+          <p class="eyebrow plain" style="color:var(--text-3)">Tools</p>
+          <div class="tools-row">
+            <span class="tag">Houdini (including Houdini Engine for Unreal)</span>
+            <span class="tag">ComfyUI</span>
+            <span class="tag">Adobe Creative Suite and Firefly</span>
+            <span class="tag">custom tools</span>
+          </div>
+          <p class="meta partner-note">SideFX · Mastered · Adobe<!-- @if review --> <span class="tag todo">PLACEHOLDER: text labels until logo permission</span><!-- @endif --></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hairline tight" id="visuals" aria-labelledby="vis-title">
+    <div class="container">
+      <div class="sh">
+        <div class="t">
+          <span class="eyebrow"><span class="n">06</span> Selected visuals</span>
+          <h2 id="vis-title" class="h2">From Ethereal Realm</h2>
+        </div>
+        <p class="d">Daily images and clips are concepts and challenges for the realm's lore. All content is AI-assisted: a mix of sketches, 3D, generative AI, compositing and painting/retouching.</p>
+      </div>
+      <div class="grid vis">
+        <figure class="reveal">
+          <div class="media">
+            <picture>
+              <source type="image/avif" srcset="/media/calm-lake-640.avif 640w, /media/calm-lake-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/calm-lake-640.webp 640w, /media/calm-lake-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/calm-lake-960.jpg" alt="Calm Night along the lake, AI-assisted" width="960" height="540" loading="lazy" decoding="async">
+            </picture>
+            <!-- @if review --><span class="ph-label">STAND-IN A1</span><!-- @endif -->
+          </div>
+          <figcaption><span>Calm Night along the lake</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+        <figure class="reveal" data-delay="80">
+          <div class="media">
+            <picture>
+              <source type="image/avif" srcset="/media/dark-sea-640.avif 640w, /media/dark-sea-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/dark-sea-640.webp 640w, /media/dark-sea-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/dark-sea-960.jpg" alt="Over the dark sea, AI-assisted" width="960" height="540" loading="lazy" decoding="async">
+            </picture>
+            <!-- @if review --><span class="ph-label">STAND-IN A2</span><!-- @endif -->
+          </div>
+          <figcaption><span>Over the dark sea</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+        <figure class="reveal" data-delay="160">
+          <div class="media">
+            <picture>
+              <source type="image/avif" srcset="/media/vault-deck-640.avif 640w, /media/vault-deck-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/vault-deck-640.webp 640w, /media/vault-deck-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/vault-deck-960.jpg" alt="The vault observation deck at night, AI-assisted" width="960" height="536" loading="lazy" decoding="async">
+            </picture>
+            <!-- @if review --><span class="ph-label">STAND-IN A3</span><!-- @endif -->
+          </div>
+          <figcaption><span>The vault observation deck at night</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+      </div>
+      <div style="margin-top:40px"><a class="link" href="/work/">View all creative work <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section tight collab" aria-label="Open to collaborate">
+    <div class="container">
+      <p class="collab-in"><span class="h4">Open to collaborate.</span> Beyond mentoring, I create custom clips, images and builds, offer prints and ultra-HD versions of my work, and team up with other creators and builders. <a href="#contact">Let's talk.</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top:0" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta">
+        <div class="grid" style="align-items:end;row-gap:48px">
+          <div class="span-6">
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title" class="h2 cta-title">Let's talk</h2>
+            <div style="margin-top:24px"><p class="name-line"><span class="ly">lYan</span> <span class="slash">/</span> Yannick Andries</p></div>
+          </div>
+          <div style="grid-column:8/span 5"><p class="lead" style="max-width:none">Tell me what you are building, or what you would like to learn. I answer personally.</p></div>
+        </div>
+        <!-- @include partials/routes.html -->
+        <p class="meta" style="margin-top:28px">Based in Thailand (GMT+7). English, and I read Japanese replies on X.<!-- @if review --> <span class="tag todo">TO CONFIRM: languages</span><!-- @endif --></p>
+      </div>
     </div>
   </section>
 </main>

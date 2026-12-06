@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+(function () {
+  var d = document.documentElement;
+  var q = new URLSearchParams(location.search);
+  var m = q.get("bg");
+  try { m = m || localStorage.getItem("lyanlab.er.bg"); } catch (e) {}
+  d.dataset.bg = m === "stars" || m === "cinematic" ? m : "cinematic";
+})();
+</script>
+<!-- @include partials/head.html title="Ethereal Realm | A world built with AI and digital beings | lYan" description="Ethereal Realm is a simulated night world of auroras, stars and mist, built with AI by lYan, with Grok bots and its first digital beings: Serenity, Zeta and Ailya." ogTitle="Ethereal Realm | A world built with AI and digital beings | lYan" ogDescription="Ethereal Realm is a simulated night world of auroras, stars and mist, built with AI by lYan, with Grok bots and its first digital beings: Serenity, Zeta and Ailya." path="/ethereal-realm/" -->
+</head>
+<body>
+<!-- @include partials/header.html page="ethereal" -->
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <h1 class="h1">Ethereal Realm</h1>
+      <p class="lead" style="margin-top:24px">A living world of auroras, stars and mist, built with AI and inhabited by digital beings.</p>
+    </div>
+  </section>
+</main>
+<!-- @include partials/footer.html page="ethereal" -->
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

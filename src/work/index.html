@@ -6,10 +6,124 @@
 <body>
 <!-- @include partials/header.html page="work" -->
 <main id="main">
-  <section class="section">
+  <section class="phero">
+    <picture class="phero-stars">
+      <source type="image/avif" srcset="/media/stars-still-960.avif 960w, /media/stars-still-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/media/stars-still-960.webp 960w, /media/stars-still-1600.webp 1600w" sizes="100vw">
+      <img src="/media/stars-still-960.webp" alt="" width="1600" height="900" decoding="async">
+    </picture>
     <div class="container">
       <h1 class="h1">Creative work</h1>
-      <p class="lead" style="margin-top:24px">Storytelling, visuals and sound, shaped by two decades in VFX, 3D and design.</p>
+      <p class="lead">Storytelling, visuals and sound, shaped by two decades in VFX, 3D and design.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="disc-title">
+    <div class="container">
+      <h2 id="disc-title" class="visually-hidden">Disciplines</h2>
+      <div class="grid disc">
+        <div><h3 class="h3">Storytelling and worldbuilding.</h3><p>Consistent worlds, characters and lore, told through images, clips and short films.</p></div>
+        <div><h3 class="h3">Visuals.</h3><p>3D and VFX with Houdini, generative workflows with ComfyUI and Adobe Firefly, compositing and retouching.</p></div>
+        <div><h3 class="h3">Sound and voice.</h3><p>Voices and sound for characters and scenes, created with ElevenLabs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band hairline" aria-labelledby="badge-title">
+    <div class="container grid" style="align-items:center">
+      <div class="span-5">
+        <picture>
+          <source type="image/avif" srcset="/media/badge-480.avif">
+          <source type="image/webp" srcset="/media/badge-480.webp">
+          <img class="badge-full" src="/media/badge-480.jpg" alt="lYan, ElevenLabs Creative Ambassador, 2026" width="480" height="468" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div style="grid-column:7/span 6">
+        <h2 id="badge-title" class="h2">ElevenLabs Creative Ambassador</h2>
+        <p class="lead" style="margin-top:24px;max-width:none">I'm part of the ElevenCreative Ambassador Program (joined November 2026). Serenity's voice is created with ElevenLabs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight hairline" aria-labelledby="film-title">
+    <div class="container grid" style="align-items:center">
+      <div style="grid-column:1/span 4"><h2 id="film-title" class="h3">In development</h2></div>
+      <div style="grid-column:5/span 8"><p class="lead" style="max-width:none;color:var(--text-1)">A short film set in the Ethereal Realm universe is in development.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="sh">
+        <div class="t"><h2 id="gallery-title" class="h2">Gallery</h2></div>
+        <p class="d">Title and AI-assisted. These stills are from the Ethereal Realm work.</p>
+      </div>
+      <div class="gal">
+        <figure style="grid-column:span 8">
+          <div class="media" style="height:480px">
+            <picture>
+              <source type="image/avif" srcset="/media/calm-lake-640.avif 640w, /media/calm-lake-960.avif 960w" sizes="(max-width: 900px) 100vw, 66vw">
+              <source type="image/webp" srcset="/media/calm-lake-640.webp 640w, /media/calm-lake-960.webp 960w" sizes="(max-width: 900px) 100vw, 66vw">
+              <img src="/media/calm-lake-960.jpg" alt="Calm Night along the lake, AI-assisted" width="960" height="540" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span>Calm Night along the lake</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+        <figure style="grid-column:span 4">
+          <div class="media" style="height:480px">
+            <picture>
+              <source type="image/avif" srcset="/media/vault-deck-640.avif 640w, /media/vault-deck-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/vault-deck-640.webp 640w, /media/vault-deck-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/vault-deck-960.jpg" alt="The vault observation deck, AI-assisted" width="960" height="536" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span>The vault observation deck</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+        <figure style="grid-column:span 4">
+          <div class="media" style="height:300px">
+            <picture>
+              <source type="image/avif" srcset="/media/dark-sea-640.avif 640w, /media/dark-sea-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/dark-sea-640.webp 640w, /media/dark-sea-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/dark-sea-960.jpg" alt="Over the dark sea, AI-assisted" width="960" height="540" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span>Over the dark sea</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+        <figure style="grid-column:span 4">
+          <div class="media" style="height:300px">
+            <picture>
+              <source type="image/avif" srcset="/media/vault-quarters-640.avif 640w, /media/vault-quarters-960.avif 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <source type="image/webp" srcset="/media/vault-quarters-640.webp 640w, /media/vault-quarters-960.webp 960w" sizes="(max-width: 900px) 100vw, 33vw">
+              <img src="/media/vault-quarters-960.jpg" alt="Vault living quarters, AI-assisted" width="960" height="540" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span>Vault living quarters</span><span class="meta">AI-assisted</span></figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:40px"><a class="link" href="https://x.com/LyanLab">More on X (@LyanLab) <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section tight collab" aria-label="Open to collaborate">
+    <div class="container">
+      <p class="collab-in"><span class="h4">Open to collaborate.</span> Beyond mentoring, I create custom clips, images and builds, offer prints and ultra-HD versions of my work, and team up with other creators and builders. <a href="#contact">Let's talk.</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top:0" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta">
+        <div class="grid" style="align-items:end;row-gap:48px">
+          <div class="span-6">
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title" class="h2 cta-title">Let's talk</h2>
+            <div style="margin-top:24px"><p class="name-line"><span class="ly">lYan</span> <span class="slash">/</span> Yannick Andries</p></div>
+          </div>
+          <div style="grid-column:8/span 5"><p class="lead" style="max-width:none">Tell me what you are building, or what you would like to learn. I answer personally.</p></div>
+        </div>
+        <!-- @include partials/routes.html -->
+        <p class="meta" style="margin-top:28px">Based in Thailand (GMT+7). English, and I read Japanese replies on X.</p>
+      </div>
     </div>
   </section>
 </main>

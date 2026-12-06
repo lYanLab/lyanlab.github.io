@@ -6,7 +6,11 @@
 <body>
 <!-- @include partials/header.html page="none" -->
 <main id="main" class="page-404">
-  <div class="hero-sky" aria-hidden="true"></div>
+  <picture class="hero-still">
+    <source type="image/avif" srcset="/media/hero-sky-1280.avif 1280w, /media/hero-sky-2560.avif 2560w" sizes="100vw">
+    <source type="image/webp" srcset="/media/hero-sky-1280.webp 1280w, /media/hero-sky-2560.webp 2560w" sizes="100vw">
+    <img src="/media/hero-sky-1280.webp" alt="" width="2560" height="1440" decoding="async">
+  </picture>
   <div class="container">
     <h1 class="h1">Lost in the night sky</h1>
     <p class="lead" style="margin-top:20px">This page doesn't exist.</p>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @include partials/head.html title="Support | lYan" description="If you'd like to support lYan's research and creations, and what he shares freely, a simple thank-you is here." ogTitle="Support | lYan" ogDescription="If you'd like to support lYan's research and creations, and what he shares freely, a simple thank-you is here." path="/support/" -->
+</head>
+<body>
+<!-- @include partials/header.html page="none" -->
+<main id="main">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Support</span>
+      <h1 class="h1" style="margin-top:20px">Support my work</h1>
+      <p class="lead" style="margin-top:28px">If you'd like to support my research and creations, and what I share freely, I'm deeply thankful.</p>
+      <div class="grid cards" style="margin-top:48px">
+        <article class="card span-6">
+          <h2 class="h3">Card payments</h2>
+          <p>A simple tip, in the amount you choose, through Ko-fi (card, Apple Pay or Google Pay).</p>
+          <!-- @if support -->
+          <p style="margin-top:24px"><a class="btn btn-primary" href="{{KOFI_URL}}">Support on Ko-fi <span aria-hidden="true">→</span></a></p>
+          <!-- @endif -->
+        </article>
+        <article class="card span-6">
+          <h2 class="h3">USDT or ETH · Ethereum, Arbitrum or Base</h2>
+          <p>Please use one of those three networks.</p>
+          <p class="small" style="margin-top:16px">Send only USDT or ETH on Ethereum, Arbitrum or Base. Sending on another network can mean the funds are lost. A small test transfer first is wise.</p>
+          <p style="margin-top:20px">That's all. There's nothing you need to give.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include partials/footer.html page="none" -->
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

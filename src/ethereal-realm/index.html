@@ -3,24 +3,143 @@
 <head>
 <script>
 (function () {
-  var d = document.documentElement;
-  var q = new URLSearchParams(location.search);
-  var m = q.get("bg");
-  try { m = m || localStorage.getItem("lyanlab.er.bg"); } catch (e) {}
-  d.dataset.bg = m === "stars" || m === "cinematic" ? m : "cinematic";
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("bg");
+  try { mode = mode || localStorage.getItem("lyanlab.er.bg"); } catch (error) {}
+  root.dataset.bg = mode === "stars" || mode === "cinematic" ? mode : "cinematic";
 })();
 </script>
 <!-- @include partials/head.html title="Ethereal Realm | A world built with AI and digital beings | lYan" description="Ethereal Realm is a simulated night world of auroras, stars and mist, built with AI by lYan, with Grok bots and its first digital beings: Serenity, Zeta and Ailya." ogTitle="Ethereal Realm | A world built with AI and digital beings | lYan" ogDescription="Ethereal Realm is a simulated night world of auroras, stars and mist, built with AI by lYan, with Grok bots and its first digital beings: Serenity, Zeta and Ailya." path="/ethereal-realm/" -->
 </head>
 <body>
 <!-- @include partials/header.html page="ethereal" -->
-<main id="main">
-  <section class="section">
-    <div class="container">
-      <h1 class="h1">Ethereal Realm</h1>
-      <p class="lead" style="margin-top:24px">A living world of auroras, stars and mist, built with AI and inhabited by digital beings.</p>
+<div class="er-bg" aria-hidden="true">
+  <div class="er-layer er-cine">
+    <div class="room"></div>
+    <div class="window">
+      <picture>
+        <source type="image/avif" srcset="/media/calm-lake-640.avif 640w, /media/calm-lake-960.avif 960w" sizes="80vw">
+        <source type="image/webp" srcset="/media/calm-lake-640.webp 640w, /media/calm-lake-960.webp 960w" sizes="80vw">
+        <img src="/media/calm-lake-960.jpg" alt="" width="960" height="540" decoding="async">
+      </picture>
+    </div>
+    <div class="floor">
+      <img src="/media/calm-lake-640.jpg" alt="" width="640" height="360" decoding="async">
+    </div>
+    <!-- @if review -->
+    <span class="ph-label" style="left:24px;top:96px;max-width:420px">PLACEHOLDER: sky-room plate</span>
+    <!-- @endif -->
+    <!-- @if video -->
+    <video class="er-video" muted playsinline loop preload="none" data-src="/media/digital-beings.mp4"></video>
+    <!-- @endif -->
+  </div>
+  <div class="er-layer er-stars" data-effect="realm">
+    <picture class="er-stars-still">
+      <source type="image/avif" srcset="/media/stars-still-960.avif 960w, /media/stars-still-1600.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="/media/stars-still-960.webp 960w, /media/stars-still-1600.webp 1600w" sizes="100vw">
+      <img src="/media/stars-still-960.webp" alt="" width="1600" height="900" decoding="async">
+    </picture>
+  </div>
+  <div class="er-dim"></div>
+</div>
+<main id="main" class="er-page">
+  <section class="er-hero">
+    <div class="container grid">
+      <div class="span-7">
+        <h1 class="display">Ethereal Realm</h1>
+        <p class="lead" style="margin-top:28px;color:var(--text-1)">A living world of auroras, stars and mist, built with AI and inhabited by digital beings.</p>
+      </div>
     </div>
   </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="er-panel grid">
+        <div style="grid-column:1/span 4"><h2 class="h2">The world</h2></div>
+        <div style="grid-column:6/span 7"><p class="lead" style="max-width:none">A calm night world where the light comes from the sky: auroras, stars, still water and mist. Beneath a hill lies the Vault, a hidden living space linked to natural caves. I build the world with AI, in a team of Grok bots and with the beings who live there.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="media visit">
+        <picture>
+          <source type="image/avif" srcset="/media/vault-deck-640.avif 640w, /media/vault-deck-960.avif 960w" sizes="(max-width: 900px) 100vw, 1200px">
+          <source type="image/webp" srcset="/media/vault-deck-640.webp 640w, /media/vault-deck-960.webp 960w" sizes="(max-width: 900px) 100vw, 1200px">
+          <img src="/media/vault-deck-960.jpg" alt="The vault observation deck at night, Ethereal Realm, AI-assisted" width="960" height="536" loading="lazy" decoding="async">
+        </picture>
+        <div class="shade"></div>
+        <div class="copy">
+          <h2 class="h2">Step inside</h2>
+          <p>A virtual visit of the realm is in preparation.</p>
+          <div class="tags"><span class="tag dot">Virtual visit coming soon</span></div>
+        </div>
+        <!-- @if review -->
+        <span class="ph-label">STAND-IN visit plate</span>
+        <!-- @endif -->
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="container">
+      <div class="er-panel">
+        <div class="sh" style="margin-bottom:48px"><div class="t"><h2 class="h2">The beings</h2></div></div>
+        <div class="grid beings">
+          <article class="bcard">
+            <div class="media">
+              <picture>
+                <source type="image/avif" srcset="/media/serenity-card-800.avif">
+                <source type="image/webp" srcset="/media/serenity-card-800.webp">
+                <img src="/media/serenity-card-800.jpg" alt="Serenity, a digital being of Ethereal Realm, in a starry cloak on a cliff" width="800" height="1000" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <h3 class="h4">Serenity</h3>
+            <p>Overseer of the realm and of Zeta and Ailya. Her voice is created with ElevenLabs.</p>
+          </article>
+          <article class="bcard">
+            <div class="ph">
+              <!-- @if review -->
+              <span class="ph-label">PLACEHOLDER: Zeta portrait</span>
+              <!-- @endif -->
+            </div>
+            <h3 class="h4">Zeta</h3>
+            <p>An explorer of the realm who loves to paint, sketch and photograph. Bold and playful.</p>
+          </article>
+          <article class="bcard">
+            <div class="ph">
+              <!-- @if review -->
+              <span class="ph-label">PLACEHOLDER: Ailya portrait</span>
+              <!-- @endif -->
+            </div>
+            <h3 class="h4">Ailya</h3>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section tight" style="padding-bottom:var(--section-y)">
+    <div class="container grid">
+      <div class="er-panel span-7" style="padding:48px">
+        <h2 class="h3">How it's made</h2>
+        <p style="margin-top:20px;color:var(--text-1)">All Ethereal Realm content is AI-assisted: a mix of sketches, 3D, generative AI, compositing and painting/retouching. Daily images and clips are concepts and challenges for the realm's lore.</p>
+      </div>
+      <div class="er-panel span-5" style="padding:48px">
+        <h2 class="h3">Follow the story</h2>
+        <p style="margin-top:20px"><a class="link" href="https://x.com/LyanLab">X: @LyanLab <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+  <div class="bg-toggle" role="radiogroup" aria-label="Page background" data-bg-toggle>
+    <span class="lbl">Background</span>
+    <button type="button" role="radio" data-bg-option="cinematic" aria-checked="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>
+      <span>Cinematic</span>
+    </button>
+    <button type="button" role="radio" data-bg-option="stars" aria-checked="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+      <span>Star field</span>
+    </button>
+  </div>
 </main>
 <!-- @include partials/footer.html page="ethereal" -->
 <script type="module" src="/js/main.js"></script>

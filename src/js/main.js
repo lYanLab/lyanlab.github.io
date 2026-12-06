@@ -1,14 +1,58 @@
 import { bindNav } from "./nav.js";
+import { bindRealmToggle } from "./realm-toggle.js";
 import { bindReveal } from "./reveal.js";
 
 bindNav();
 bindReveal();
+bindRealmToggle();
 
-const heroHost = document.querySelector("[data-effect='hero']");
-if (heroHost && !staticReason()) {
-  whenIdle(() => {
-    import("./effects/hero-sky.js").then((mod) => mod.mountHero(heroHost));
-  });
+function mountWhenVisible(host, load) {
+  if (!host || staticReason()) return;
+  const start = () => {
+    whenIdle(() => {
+      load().then((mod) => mod.mount(host));
+    });
+  };
+  if (!("IntersectionObserver" in window)) {
+    start();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    start();
+  }, { threshold: 0 });
+  observer.observe(host);
+}
+
+mountWhenVisible(document.querySelector("[data-effect='hero']"), () =>
+  import("./effects/hero-sky.js").then((mod) => ({ mount: mod.mountHero })),
+);
+mountWhenVisible(document.querySelector("[data-effect='mind']"), () =>
+  import("./effects/mind-sphere.js").then((mod) => ({ mount: mod.mountMind })),
+);
+
+const realmHost = document.querySelector("[data-effect='realm']");
+if (realmHost) {
+  let started = false;
+  const startRealm = () => {
+    if (started || document.documentElement.dataset.bg !== "stars") return;
+    const reason = staticReason();
+    const reducedOnly = reason === "reduced-motion" && hasWebGL2() && window.innerWidth >= 900;
+    if (reason && !reducedOnly) return;
+    const memory = navigator.deviceMemory;
+    const cores = navigator.hardwareConcurrency;
+    if (typeof memory === "number" && memory < 4 && typeof cores === "number" && cores < 4) return;
+    if (navigator.connection?.saveData) return;
+    if (window.innerWidth < 900) return;
+    if (!hasWebGL2()) return;
+    started = true;
+    whenIdle(() => {
+      import("./effects/realm-stars.js").then((mod) => mod.mountRealm(realmHost, { still: Boolean(reason) }));
+    });
+  };
+  document.addEventListener("er-bg", startRealm);
+  startRealm();
 }
 
 export function hasWebGL2() {

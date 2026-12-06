@@ -1,0 +1,33 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav {{navClass}}">
+  <div class="container">
+    <a class="brand" href="/">
+      <img src="/media/logo.png" alt="lYanLab" width="26" height="30">
+      <span class="brand-name" aria-hidden="true"><span class="ly">lYanLab</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/mentoring/"{{mentoringCurrent}}>Mentoring</a>
+      <a href="/ndmind/"{{ndmindCurrent}}>NDmind</a>
+      <a href="/ethereal-realm/"{{etherealCurrent}}>Ethereal Realm</a>
+      <a href="/work/"{{workCurrent}}>Work</a>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://x.com/LyanLab" aria-label="lYan on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/lyanlab" aria-label="lYan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4V9.75Z"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="{{contactHref}}">Get in touch</a>
+      <button class="menu-btn btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="nav-sheet">Menu</button>
+    </div>
+  </div>
+</header>
+<div id="nav-sheet" class="nav-sheet" hidden>
+  <button class="sheet-close" type="button">Close</button>
+  <a class="sheet-link" href="/mentoring/"{{mentoringCurrent}}>Mentoring</a>
+  <a class="sheet-link" href="/ndmind/"{{ndmindCurrent}}>NDmind</a>
+  <a class="sheet-link" href="/ethereal-realm/"{{etherealCurrent}}>Ethereal Realm</a>
+  <a class="sheet-link" href="/work/"{{workCurrent}}>Work</a>
+  <div class="sheet-social">
+    <a class="icon-btn" href="https://x.com/LyanLab" aria-label="lYan on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+    <a class="icon-btn" href="https://www.linkedin.com/in/lyanlab" aria-label="lYan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4V9.75Z"/></svg></a>
+  </div>
+  <a class="btn btn-primary" href="{{contactHref}}" style="margin-top:28px;align-self:flex-start">Get in touch</a>
+</div>

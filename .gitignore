@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-review/
+uploads/
+.DS_Store
+*.log
+playwright-report/
+test-results/
+.lighthouseci/
+src/assets-src/
+*.local
+.vite/

@@ -573,6 +573,7 @@ a.route:hover { border-color: var(--line-3); background: rgba(181, 140, 255, 0.0
   position: relative;
   aspect-ratio: 1;
   min-height: 280px;
+  background: radial-gradient(circle, rgba(123, 77, 255, 0.22), rgba(61, 242, 176, 0.05) 42%, transparent 72%);
 }
 .mind img, .mind canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .idea-copy .lead { margin-top: 24px; max-width: none; font-size: 26px; line-height: 1.5; color: var(--text-1); }
@@ -728,8 +729,19 @@ html[data-bg="stars"] .er-dim { background: linear-gradient(90deg, rgba(5, 6, 13
   font-size: 13px;
   color: var(--text-3);
 }
-.page-404 { min-height: 100svh; display: grid; place-items: center; text-align: left; }
-.page-404 .hero-sky { z-index: -1; }
+.page-404 { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: left; overflow: hidden; }
+.page-404 .hero-still { z-index: -1; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .reveal {
   opacity: 0;

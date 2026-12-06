@@ -39,6 +39,7 @@ async function shoot(page, kind, width, height) {
 }
 
 async function main() {
+  const only = process.argv[2];
   const server = await createServer({
     server: { host: "127.0.0.1", port: 5199, strictPort: true },
   });
@@ -46,14 +47,25 @@ async function main() {
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader"] });
   const page = await browser.newPage();
   try {
+    if (only && only !== "hero" && only !== "stars" && only !== "mind") {
+      throw new Error(`Unknown still ${only}`);
+    }
+    if (!only || only === "hero") {
     const hero = await shoot(page, "hero", 2560, 1440);
     const heroSmall = await sharp(hero).resize(1280, 720).png().toBuffer();
     await encodePair(hero, "hero-sky-2560", 220 * 1024);
     await encodePair(heroSmall, "hero-sky-1280", 220 * 1024);
+    }
+    if (!only || only === "stars") {
     const stars = await shoot(page, "stars", 1600, 900);
     await encodePair(stars, "stars-still-1600", 120 * 1024);
     const starsSmall = await sharp(stars).resize(960, 540).png().toBuffer();
     await encodePair(starsSmall, "stars-still-960", 120 * 1024);
+    }
+    if (!only || only === "mind") {
+    const mind = await shoot(page, "mind", 800, 800);
+    await encodePair(mind, "mind-still", 60 * 1024);
+    }
   } finally {
     await browser.close();
     await server.close();

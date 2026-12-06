@@ -9,7 +9,6 @@
 <body>
 <canvas id="c"></canvas>
 <script type="module">
-import { renderHeroStill } from "/js/effects/hero-sky.js";
 const params = new URLSearchParams(location.search);
 const width = Number(params.get("w") || 2560);
 const height = Number(params.get("h") || 1440);
@@ -19,10 +18,17 @@ canvas.height = height;
 canvas.style.width = width + "px";
 canvas.style.height = height + "px";
 const kind = params.get("kind") || "hero";
-const calls = renderHeroStill(canvas, width, height, {
-  aurora: kind !== "stars",
-  density: kind === "stars" ? 0.4 : 1,
-});
+let calls = 0;
+if (kind === "mind") {
+  const mod = await import("/js/effects/mind-sphere.js");
+  calls = mod.renderMindStill(canvas, width, height);
+} else {
+  const mod = await import("/js/effects/hero-sky.js");
+  calls = mod.renderHeroStill(canvas, width, height, {
+    aurora: kind !== "stars",
+    density: kind === "stars" ? 0.4 : 1,
+  });
+}
 document.body.dataset.ready = "1";
 document.body.dataset.calls = String(calls);
 </script>

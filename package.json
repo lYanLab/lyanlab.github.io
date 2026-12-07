@@ -1,0 +1,28 @@
+{
+  "name": "lyanlab-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:review": "vite build --mode review",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "fonts": "node scripts/fonts.mjs",
+    "images": "node scripts/images.mjs",
+    "stills": "node scripts/render-stills.mjs",
+    "check": "node scripts/check-content.mjs && node scripts/check-budget.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0",
+    "sharp": "0.34.5",
+    "vite": "6.4.1"
+  }
+}
